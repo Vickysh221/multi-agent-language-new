@@ -27,3 +27,18 @@ This repo is currently migrating the DayCapture loop in controlled slices. Read 
 - Current work must stay inside the active stage plan.
 - Revision passes should tighten contracts before adding functionality.
 - If a decision is unresolved, mark it as an open question instead of freezing an arbitrary implementation.
+
+## Git Automation Principles
+
+- Treat any automated git commit as a traceable delivery unit, not as a scratchpad checkpoint.
+- One branch should serve one approved goal; do not mix unrelated fixes, refactors, and scope expansion in the same branch.
+- One commit should express one logical unit that can be explained and reverted on its own.
+- Do not mix behavior changes, schema changes, formatting-only edits, dependency changes, and generated-file updates in one commit.
+- Keep exploratory work separate from review-ready history; clean up or isolate experiments before proposing merge.
+- Commit only work that stays inside the active stage plan and current pass scope.
+- Before creating an automated commit, run the relevant checks for that pass and record what was actually verified.
+- If verification fails, debug and rerun before creating the next review-ready commit unless the pass is truly blocked.
+- Commit messages should stay explicit and machine-auditable, preferably `type(scope): summary`.
+- Protected branches must not receive direct automated pushes; use reviewable branches and diffs.
+- If a change is too large to review coherently, split it or keep it in draft rather than hiding multiple decisions inside one commit.
+- Use [scripts/auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/auto_commit_current_pass.sh) when you want a gated local auto-commit for the current pass.

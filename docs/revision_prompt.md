@@ -37,6 +37,7 @@ Execution constraints:
 - Run the relevant program/tests for this pass and watch the output carefully.
 - If a failure occurs, debug and rerun.
 - Continue iterating within the current stage until the pass is review-ready or truly blocked.
+- If creating a local review-ready commit, prefer [scripts/auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/auto_commit_current_pass.sh) so verification runs before commit creation.
 - If a boundary cannot be safely frozen, mark it as an open question with the minimum necessary rationale.
 
 Required output:
@@ -44,4 +45,7 @@ Required output:
 - Revised doc summary
 - Updated open questions
 - Pass-readiness checklist
+- Commit gate status
+- Proposed commit scope summary
+- Proposed commit message
 - Explicit list of what was not changed

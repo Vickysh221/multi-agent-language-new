@@ -18,6 +18,18 @@ Use this template together with [AGENTS.md](/Users/vickyshou/Documents/trae_proj
 
 ## Evidence anchors
 
+## Verification run
+
+## Commit gate checklist
+
+- [ ] Changes stay inside the active stage plan and current pass scope.
+- [ ] Diff is a single logical unit and does not mix unrelated fixes or expansions.
+- [ ] Relevant program/tests for this pass were run.
+- [ ] Any failing run was debugged and rerun, or the pass is explicitly marked blocked.
+- [ ] Verified results are stated concretely; unverified items are called out explicitly.
+- [ ] Proposed commit can be explained and reverted as one unit.
+- [ ] Commit message shape is clear and reviewable, preferably `type(scope): summary`.
+
 ## Unresolved questions
 
 ## Risks / suspected regressions
