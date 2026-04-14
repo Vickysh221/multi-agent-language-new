@@ -442,40 +442,33 @@
 
 - 无
 
-### Slice 1: State Boundary Extraction
+### Slice 1: DayCapture Core Migration
 
 先做什么：
 
 - 明确哪些对象是 canonical state，哪些只是派生视图
 - 将 `message history / frontier / anchors / memory facts / grammar learning` 的读写边界文档化
+- 只迁日间主链的状态机与生成输入包
+- 只包含 `event frame -> route decision -> frontier update -> event-anchor-backed memory pack -> daycapture response`
+- 该 slice 只冻结 `SessionFrontierRecord / EventAnchorRecord / DayCaptureTurnRecord` 三类主记录，不提前冻结 `MemoryFactRecord` 的主链职责
 
 为什么第二个做：
 
 - 旧系统的 source of truth 目前分散在 `SessionStore + frontier trace + repos + prompts`
 - 不先收边界，就会在 CrewAI 里重复制造隐式状态
+- 它也是主路权与 anti-hijack 的承载层；Grammar、morning、night 都依赖它的输出状态
+
+说明：
+
+- 当前执行计划将首个 vertical slice 明确收敛为 `DayCapture Core Migration`
+- 原 `State Boundary Extraction` 不再作为独立 slice 推进，而是作为本 slice 内必须先完成的合同收紧工作
+- 后续 review / revise 循环应以此为唯一当前阶段定义
 
 依赖：
 
 - Slice 0
 
-### Slice 2: DayCapture Core Migration
-
-先做什么：
-
-- 只迁日间主链的状态机与生成输入包
-- 只包含 `event frame -> route decision -> frontier update -> event-anchor-backed memory pack -> daycapture response`
-- 该 slice 只冻结 `SessionFrontierRecord / EventAnchorRecord / DayCaptureTurnRecord` 三类主记录，不提前冻结 `MemoryFactRecord` 的主链职责
-
-为什么先迁这块：
-
-- 它是主路权与 anti-hijack 的承载层
-- Grammar、morning、night 都依赖它的输出状态
-
-依赖：
-
-- Slice 1
-
-### Slice 3: Life-Memory Consolidation
+### Slice 2: Life-Memory Consolidation
 
 先做什么：
 
@@ -491,7 +484,7 @@
 
 - Slice 2
 
-### Slice 4: Grammar Orchestration Migration
+### Slice 3: Grammar Orchestration Migration
 
 先做什么：
 
@@ -508,7 +501,7 @@
 - Slice 2
 - Slice 3 的 anchor / life-memory 读取合同
 
-### Slice 5: Morning Recall / Bridge Migration
+### Slice 4: Morning Recall / Bridge Migration
 
 先做什么：
 
@@ -522,10 +515,10 @@
 
 依赖：
 
+- Slice 2
 - Slice 3
-- Slice 4
 
-### Slice 6: Night Wrap-up / Review Rebind Migration
+### Slice 5: Night Wrap-up / Review Rebind Migration
 
 先做什么：
 
@@ -541,9 +534,8 @@
 - Slice 2
 - Slice 3
 - Slice 4
-- Slice 5
 
-### Slice 7: Asset Layer Migration
+### Slice 6: Asset Layer Migration
 
 先做什么：
 
@@ -557,9 +549,9 @@
 依赖：
 
 - Slice 4
-- Slice 6
+- Slice 5
 
-### Slice 8: Evaluation and Mismatch Closure
+### Slice 7: Evaluation and Mismatch Closure
 
 先做什么：
 
