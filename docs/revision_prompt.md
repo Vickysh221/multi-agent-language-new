@@ -38,6 +38,7 @@ Execution constraints:
 - If a failure occurs, debug and rerun.
 - Continue iterating within the current stage until the pass is review-ready or truly blocked.
 - If creating a local review-ready commit, prefer [scripts/auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/auto_commit_current_pass.sh) so verification runs before commit creation.
+- For repeated local auto-commit runs, prefer the stable wrapper [scripts/run_auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/run_auto_commit_current_pass.sh) with [.codex/auto_commit_current_pass.env](/Users/vickyshou/Documents/trae_projects/language-crewai/.codex/auto_commit_current_pass.env) and [.codex/auto_commit_message.txt](/Users/vickyshou/Documents/trae_projects/language-crewai/.codex/auto_commit_message.txt).
 - If a boundary cannot be safely frozen, mark it as an open question with the minimum necessary rationale.
 
 Required output:
