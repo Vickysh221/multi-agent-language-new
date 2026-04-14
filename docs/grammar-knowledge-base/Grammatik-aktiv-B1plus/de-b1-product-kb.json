@@ -1,0 +1,709 @@
+[
+  {
+    "id": "de_b1_wortposition_v2",
+    "name": "Wortposition im Hauptsatz (Verb an Position 2)",
+    "cefr": "B1",
+    "skillThreshold": 0.42,
+    "category": "Satzbau",
+    "subcategory": "main-clause-order",
+    "rule": "在德语主句里，变位动词通常必须放在第二位；如果时间、地点或其他成分提前，主语就后置。",
+    "explanation": "这是 B1 表达升级最核心的骨架规则之一。很多学习者会把中文/英文的线性语序直接搬过来，导致句子虽然能懂，但不自然。对 K1-K4 来说，这条规则特别适合把‘我今天在家学习德语’这类基础表达升级成更自然的德语主句。",
+    "forms": [
+      "Ich lerne heute zu Hause Deutsch.",
+      "Heute lerne ich zu Hause Deutsch.",
+      "Zu Hause lerne ich heute Deutsch."
+    ],
+    "examples": [
+      "Heute habe ich lange gearbeitet.",
+      "Am Abend bin ich noch spazieren gegangen.",
+      "Nach der Arbeit habe ich nur noch Musik gehört."
+    ],
+    "commonErrors": [
+      "Heute ich lerne Deutsch.",
+      "Am Abend ich habe gekocht.",
+      "Ich heute habe keine Energie."
+    ],
+    "contrastWith": [
+      "de_b1_nebensatz_verbfinal",
+      "de_b1_satzverbindungen_connector_v1"
+    ],
+    "prerequisite": [
+      "de_a2_praesens_basic_conjugation"
+    ],
+    "pattern": "^(heute|gestern|morgen|am\s+\w+|nach\s+der\s+arbeit|zu\s+hause|im\s+b\u00fcro)\\b",
+    "diaryChallenge": "用一个前置时间状语写今天的一件事，例如：Heute ... ich ...",
+    "touchpoints": {
+      "rule_explanation": "用于解释为什么表达升级后主语位置变了。",
+      "examples_forms": "用于知识星球卡片展示主句变体。",
+      "commonErrors": "用于纠错：检测时间词提前但动词没到第二位。",
+      "diaryChallenge": "用于 night wrap-up 让用户写 1 句带前置状语的日志。"
+    }
+  },
+  {
+    "id": "de_b1_perfekt_haben_sein",
+    "name": "Perfekt mit haben / sein",
+    "cefr": "B1",
+    "skillThreshold": 0.45,
+    "category": "Verb",
+    "subcategory": "perfect-tense",
+    "rule": "Perfekt 由助动词 haben 或 sein 加 Partizip II 构成；表示位置变化、状态变化的动词常用 sein，其他多数动词用 haben。",
+    "explanation": "Diary 和 night wrap-up 经常要讲‘今天发生了什么’，Perfekt 是高频核心时态。B1 用户常常知道形式，但在 haben / sein 的选择、Partizip II 位置和句尾组织上不稳定。",
+    "forms": [
+      "ich habe gearbeitet",
+      "ich habe gekocht",
+      "ich bin nach Hause gegangen",
+      "ich bin eingeschlafen"
+    ],
+    "examples": [
+      "Ich habe heute viel gelernt.",
+      "Ich bin erst um elf Uhr nach Hause gekommen.",
+      "Am Abend habe ich noch mit einer Freundin telefoniert."
+    ],
+    "commonErrors": [
+      "Ich bin viel gelernt.",
+      "Ich habe nach Hause gegangen.",
+      "Ich habe gekommen."
+    ],
+    "contrastWith": [
+      "de_b1_praesens_narration_now",
+      "de_b1_temporale_nebensaetze_sequence"
+    ],
+    "prerequisite": [
+      "de_a2_partizip_basic",
+      "de_a2_praesens_basic_conjugation"
+    ],
+    "pattern": "(heute|gestern|schon|noch\s+nicht|am\s+abend|danach).*(ge\\w+|iert|kommen|gegangen|gemacht)",
+    "diaryChallenge": "用 Perfekt 写今天已经发生的三件事，至少一句用 sein。"
+  },
+  {
+    "id": "de_b1_modalverben_softening",
+    "name": "Modalverben f\u00fcr Wunsch, Pflicht und M\u00f6glichkeit",
+    "cefr": "B1",
+    "skillThreshold": 0.4,
+    "category": "Verb",
+    "subcategory": "modal-verbs",
+    "rule": "情态动词用于表达愿望、能力、义务、许可等；在主句中变位情态动词位于第二位，实义动词原形在句尾。",
+    "explanation": "这条规则非常适合 expression upgrade。系统可以把过硬、过直白的表达（如 Ich will ... / Ich muss ...）升级成更细腻、更符合语境的说法，例如 Ich m\u00f6chte ..., Ich w\u00fcrde gern ..., Ich kann noch nicht ....",
+    "forms": [
+      "ich m\u00f6chte ...",
+      "ich kann ...",
+      "ich muss ...",
+      "ich sollte ...",
+      "ich darf ..."
+    ],
+    "examples": [
+      "Ich m\u00f6chte heute fr\u00fcher schlafen.",
+      "Ich kann mich gerade nicht gut konzentrieren.",
+      "Ich sollte morgen wirklich fr\u00fcher anfangen."
+    ],
+    "commonErrors": [
+      "Ich m\u00f6chte gehe nach Hause.",
+      "Ich kann nicht zu schlafen.",
+      "Ich muss fr\u00fch aufstehen morgen."
+    ],
+    "contrastWith": [
+      "de_b1_konjunktiv2_politeness",
+      "de_b1_satzverbindungen_reason_result"
+    ],
+    "prerequisite": [
+      "de_a2_infinitiv_basic"
+    ],
+    "pattern": "\b(will|muss|kann|m\u00f6chte|sollte|darf)\b",
+    "diaryChallenge": "写一句今天‘想做但没做’的事，再写一句明天‘应该做’的事。"
+  },
+  {
+    "id": "de_b1_dativ_akkusativ_verben",
+    "name": "Verben mit Dativ und Akkusativ",
+    "cefr": "B1",
+    "skillThreshold": 0.48,
+    "category": "Verb",
+    "subcategory": "double-object-verbs",
+    "rule": "某些动词同时带第三格和第四格宾语，通常是‘给某人某物’‘解释某人某事’这类结构。",
+    "explanation": "这类规则很适合用户与 agent 聊人际互动、给予、发送、解释时的升级。它能让 diary 更具体，也适合 K2/K3 中把简单句提升为更完整的信息结构。",
+    "forms": [
+      "jemandem etwas geben",
+      "jemandem etwas erkl\u00e4ren",
+      "jemandem etwas zeigen",
+      "jemandem etwas schicken"
+    ],
+    "examples": [
+      "Ich habe meiner Freundin eine Nachricht geschickt.",
+      "Der Lehrer hat uns die Aufgabe erkl\u00e4rt.",
+      "Kannst du mir das noch einmal zeigen?"
+    ],
+    "commonErrors": [
+      "Ich habe eine Nachricht meiner Freundin geschickt.",
+      "Kannst du das mir zeigen?",
+      "Er hat uns erkl\u00e4rt die Regel."
+    ],
+    "contrastWith": [
+      "de_b1_artikel_formen_cases",
+      "de_b1_pronomen_object_refs"
+    ],
+    "prerequisite": [
+      "de_a2_case_awareness_basic"
+    ],
+    "pattern": "\b(geben|schicken|zeigen|erkl\u00e4ren|erz\u00e4hlen|bringen)\b",
+    "diaryChallenge": "写一句今天你给了谁什么，或者谁对你解释了什么。"
+  },
+  {
+    "id": "de_b1_reflexive_verben_daily_state",
+    "name": "Reflexive Verben im Alltag",
+    "cefr": "B1",
+    "skillThreshold": 0.44,
+    "category": "Verb",
+    "subcategory": "reflexive-verbs",
+    "rule": "反身动词要和相应反身代词一起使用；在主句里反身代词通常紧跟变位动词，或位于主语之后。",
+    "explanation": "这类表达在 day capture 和 diary 特别高频，因为很多日常状态都用反身结构表达：sich freuen, sich erinnern, sich f\u00fchlen, sich ausruhen, sich treffen。它能让用户叙述感觉和互动时更自然。",
+    "forms": [
+      "ich freue mich",
+      "ich erinnere mich",
+      "ich f\u00fchle mich",
+      "ich ruhe mich aus"
+    ],
+    "examples": [
+      "Ich freue mich auf das Wochenende.",
+      "Ich habe mich heute ziemlich m\u00fcde gef\u00fchlt.",
+      "Wir haben uns am Abend noch getroffen."
+    ],
+    "commonErrors": [
+      "Ich freue auf das Wochenende.",
+      "Ich habe gef\u00fchlt mich m\u00fcde.",
+      "Wir haben getroffen uns."
+    ],
+    "contrastWith": [
+      "de_b1_verben_feste_praepositionen",
+      "de_b1_perfekt_haben_sein"
+    ],
+    "prerequisite": [
+      "de_a2_pronomen_basic"
+    ],
+    "pattern": "\b(freue|freust|freut|f\u00fchle|f\u00fchlst|erinnere|erinnerst|treffe|triffst|ruhe)\b.*\b(mich|dich|sich|uns|euch)\b|\b(mich|dich|sich|uns|euch)\b.*\b(freuen|f\u00fchlen|erinnern|treffen|ausruhen)\b",
+    "diaryChallenge": "用一个反身动词写今天的感受，再用一个反身动词写今天的人际互动。"
+  },
+  {
+    "id": "de_b1_temporale_praepositionen",
+    "name": "Temporale Pr\u00e4positionen",
+    "cefr": "B1",
+    "skillThreshold": 0.43,
+    "category": "Pr\u00e4position",
+    "subcategory": "time-prepositions",
+    "rule": "时间表达常通过介词结构实现，如 um + Uhrzeit, am + Tag/Datum, im + Monat/Jahreszeit, seit / vor / nach / ab 等。",
+    "explanation": "这条规则直接服务 diary 时间定位和 morning recall 的时间复现。与单纯词汇不同，它能把‘今天早上/下班后/从周一开始’这类时间锚点标准化。",
+    "forms": [
+      "um 8 Uhr",
+      "am Montag",
+      "im Mai",
+      "seit letzter Woche",
+      "nach der Arbeit"
+    ],
+    "examples": [
+      "Ich bin heute um sieben Uhr aufgestanden.",
+      "Am Nachmittag hatte ich einen Termin.",
+      "Seit letzter Woche schlafe ich besser."
+    ],
+    "commonErrors": [
+      "in Montag",
+      "an 8 Uhr",
+      "seit letzte Woche"
+    ],
+    "contrastWith": [
+      "de_b1_lokale_praepositionen",
+      "de_b1_wortposition_v2"
+    ],
+    "prerequisite": [
+      "de_a2_basic_time_vocab"
+    ],
+    "pattern": "\b(um\s+\d+|am\s+\w+tag|im\s+\w+|seit|vor|nach|ab)\b",
+    "diaryChallenge": "写三句今天的时间线：起床、一个中间事件、晚上。"
+  },
+  {
+    "id": "de_b1_wechselpraepositionen_direction_location",
+    "name": "Pr\u00e4positionen mit Dativ und Akkusativ (Wechselpr\u00e4positionen)",
+    "cefr": "B1",
+    "skillThreshold": 0.5,
+    "category": "Pr\u00e4position",
+    "subcategory": "two-way-prepositions",
+    "rule": "双格介词表示静态位置时通常用 Dativ，表示方向变化时通常用 Akkusativ。",
+    "explanation": "这是 B1 很典型的‘表达明明差不多但意思不同’规则，特别适合 K3/K4 的精细升级。它能帮助系统在描述移动、放置、进入某处时做准确纠偏。",
+    "forms": [
+      "in dem Zimmer / im Zimmer",
+      "in das Zimmer",
+      "auf dem Tisch",
+      "auf den Tisch"
+    ],
+    "examples": [
+      "Ich bin noch im B\u00fcro.",
+      "Ich gehe jetzt ins B\u00fcro.",
+      "Ich habe das Handy auf den Tisch gelegt."
+    ],
+    "commonErrors": [
+      "Ich gehe im B\u00fcro.",
+      "Ich bin ins Bett und lese.",
+      "Ich lege das Buch auf dem Tisch."
+    ],
+    "contrastWith": [
+      "de_b1_lokale_praepositionen",
+      "de_b1_perfekt_haben_sein"
+    ],
+    "prerequisite": [
+      "de_b1_artikel_formen_cases"
+    ],
+    "pattern": "\b(in|an|auf|unter|\u00fcber|vor|hinter|neben|zwischen)\b",
+    "diaryChallenge": "写两句：一句表示你在哪里，一句表示你去了哪里。"
+  },
+  {
+    "id": "de_b1_lokale_praepositionen",
+    "name": "Lokale Pr\u00e4positionen",
+    "cefr": "B1",
+    "skillThreshold": 0.46,
+    "category": "Pr\u00e4position",
+    "subcategory": "location-prepositions",
+    "rule": "地点介词用于表达空间关系，如在里面、旁边、前面、后面、上面、下面等。",
+    "explanation": "如果产品要把用户的日记从‘我在咖啡馆工作’扩展成更具体的空间画面，这类结构很有用。它还能为 day capture 的轻追问提供精确目标。",
+    "forms": [
+      "im Caf\u00e9",
+      "neben dem Fenster",
+      "vor dem Haus",
+      "zwischen zwei Terminen"
+    ],
+    "examples": [
+      "Ich sa\u00df im Caf\u00e9 und habe gearbeitet.",
+      "Mein Fahrrad steht vor dem Haus.",
+      "Ich habe mich neben meine Freundin gesetzt."
+    ],
+    "commonErrors": [
+      "Ich war an Caf\u00e9.",
+      "Mein Fahrrad ist vor das Haus.",
+      "Ich sa\u00df neben meine Freundin."
+    ],
+    "contrastWith": [
+      "de_b1_wechselpraepositionen_direction_location",
+      "de_b1_temporale_praepositionen"
+    ],
+    "prerequisite": [
+      "de_a2_basic_places_vocab"
+    ],
+    "pattern": "\b(im|am|beim|vor|hinter|neben|zwischen|unter|\u00fcber)\b",
+    "diaryChallenge": "把今天一个场景写具体：你在哪里，旁边/前面/后面有什么。"
+  },
+  {
+    "id": "de_b1_adjektivdeklination_high_frequency_chunks",
+    "name": "Adjektivdeklination in h\u00e4ufigen Mustern",
+    "cefr": "B1",
+    "skillThreshold": 0.56,
+    "category": "Adjektiv",
+    "subcategory": "adjective-endings",
+    "rule": "形容词词尾会随冠词类型、性数格变化；B1 先优先掌握高频块，而不是死背完整表格。",
+    "explanation": "对于产品执行来说，这个点不适合在实时对话里做大段显式教学，但很适合做卡片式 chunk 升级。比如 ein guter Tag, mit einem guten Gef\u00fchl, in einer kleinen Wohnung。",
+    "forms": [
+      "ein guter Tag",
+      "mit einem guten Gef\u00fchl",
+      "eine kleine Pause",
+      "im kalten Wind"
+    ],
+    "examples": [
+      "Heute war ein richtig guter Tag.",
+      "Ich bin mit einem komischen Gef\u00fchl aufgewacht.",
+      "Wir haben in einem kleinen Restaurant gegessen."
+    ],
+    "commonErrors": [
+      "ein gut Tag",
+      "mit einem gut Gef\u00fchl",
+      "in einem klein Restaurant"
+    ],
+    "contrastWith": [
+      "de_b1_artikel_formen_cases",
+      "de_b1_artikel_gebrauch_generic_specific"
+    ],
+    "prerequisite": [
+      "de_b1_artikel_formen_cases"
+    ],
+    "pattern": "\b(ein|eine|einen|einem|einer|den|dem|des|die)\s+\w+(e|en|er|es)\s+\w+",
+    "diaryChallenge": "用三个名词短语描述今天：一个人、一个地方、一个感觉。"
+  },
+  {
+    "id": "de_b1_komparation_je_desto",
+    "name": "Komparation und je ... desto",
+    "cefr": "B1",
+    "skillThreshold": 0.58,
+    "category": "Adjektiv",
+    "subcategory": "comparison",
+    "rule": "比较级用于比较两个状态；je ..., desto ... 用于表达‘越……越……’的关联变化。",
+    "explanation": "这条规则非常适合做 diary 的反思升级：不是只说‘今天很累’，而是说‘Je sp\u00e4ter es wurde, desto m\u00fcder wurde ich.’ 这类句子会明显提升 B1 用户表达层次。",
+    "forms": [
+      "besser / am besten",
+      "ruhiger / am ruhigsten",
+      "je mehr ..., desto ..."
+    ],
+    "examples": [
+      "Heute war ich viel ruhiger als gestern.",
+      "Je l\u00e4nger ich gearbeitet habe, desto unkonzentrierter wurde ich.",
+      "Der zweite Teil des Tages war besser als der erste."
+    ],
+    "commonErrors": [
+      "mehr besser",
+      "je mehr ich arbeite, mehr m\u00fcde ich bin",
+      "am mehrsten"
+    ],
+    "contrastWith": [
+      "de_b1_satzverbindungen_reason_result",
+      "de_b1_temporale_nebensaetze_sequence"
+    ],
+    "prerequisite": [
+      "de_a2_adjektive_basic"
+    ],
+    "pattern": "\b(als|je\s+.+,\s*desto|mehr|weniger|besser|schlechter)\b",
+    "diaryChallenge": "写一句比较今天和昨天，再写一句 je ... desto ... 反思句。"
+  },
+  {
+    "id": "de_b1_temporale_nebensaetze_sequence",
+    "name": "Temporale Nebens\u00e4tze (wenn, als, bevor, nachdem)",
+    "cefr": "B1",
+    "skillThreshold": 0.57,
+    "category": "Konjunktion",
+    "subcategory": "temporal-subclauses",
+    "rule": "时间从句由 wenn / als / bevor / nachdem 等引导，动词通常位于从句句尾。",
+    "explanation": "这是 diary 叙事升级的关键工具。系统可以把零散短句重组为更连贯的时间链，让用户叙述‘先做什么、之后发生什么’时更自然。",
+    "forms": [
+      "Wenn ich nach Hause komme, ...",
+      "Als ich klein war, ...",
+      "Bevor ich schlafe, ...",
+      "Nachdem ich gegessen hatte / gegessen habe, ..."
+    ],
+    "examples": [
+      "Wenn ich gestresst bin, h\u00f6re ich Musik.",
+      "Bevor ich angefangen habe zu arbeiten, habe ich erst Kaffee gemacht.",
+      "Nachdem ich nach Hause gekommen bin, habe ich sofort geduscht."
+    ],
+    "commonErrors": [
+      "Wenn ich bin gestresst, ...",
+      "Bevor ich habe gearbeitet, ...",
+      "Nachdem ich bin nach Hause gekommen, ..."
+    ],
+    "contrastWith": [
+      "de_b1_wortposition_v2",
+      "de_b1_nebensatz_verbfinal"
+    ],
+    "prerequisite": [
+      "de_b1_perfekt_haben_sein",
+      "de_b1_wortposition_v2"
+    ],
+    "pattern": "\b(wenn|als|bevor|nachdem)\b",
+    "diaryChallenge": "把今天的两件事连起来，至少用一个 bevor / nachdem / wenn。"
+  },
+  {
+    "id": "de_b1_finale_nebensaetze_damit_umzu",
+    "name": "Finale Nebens\u00e4tze mit damit / um ... zu",
+    "cefr": "B1",
+    "skillThreshold": 0.59,
+    "category": "Konjunktion",
+    "subcategory": "purpose-clauses",
+    "rule": "目的可以用 damit 从句或 um ... zu 结构表达；当主从句主语相同，常优先用 um ... zu。",
+    "explanation": "这条规则很适合把用户‘我去散步，因为我想放松’升级成更目标明确的德语表达，也很适合 K4 的表达升级和 night wrap-up 的反思任务。",
+    "forms": [
+      "Ich gehe spazieren, um mich zu entspannen.",
+      "Ich schreibe es auf, damit ich es nicht vergesse."
+    ],
+    "examples": [
+      "Ich bin fr\u00fcher ins Bett gegangen, um morgen fitter zu sein.",
+      "Ich habe mir einen Wecker gestellt, damit ich den Termin nicht verpasse.",
+      "Ich habe eine Pause gemacht, um wieder klar denken zu k\u00f6nnen."
+    ],
+    "commonErrors": [
+      "Ich gehe spazieren, damit mich entspannen.",
+      "Ich schreibe es auf, um ich es nicht vergesse.",
+      "Ich bin fr\u00fcher schlafen gegangen um fitter sein."
+    ],
+    "contrastWith": [
+      "de_b1_satzverbindungen_reason_result",
+      "de_b1_modalverben_softening"
+    ],
+    "prerequisite": [
+      "de_a2_infinitiv_basic",
+      "de_b1_nebensatz_verbfinal"
+    ],
+    "pattern": "\b(damit|um\s+.+\s+zu)\b",
+    "diaryChallenge": "写一句你今天做某件事的目的句，优先用 um ... zu。"
+  },
+  {
+    "id": "de_b1_satzverbindungen_reason_result",
+    "name": "Satzverbindungen: Grund und Folge",
+    "cefr": "B1",
+    "skillThreshold": 0.52,
+    "category": "Konjunktion",
+    "subcategory": "reason-result-connectors",
+    "rule": "B1 需要开始稳定地区分并使用表示原因和结果的连接方式，如 weil, deshalb, deswegen, darum。",
+    "explanation": "这是一条产品价值很高的规则，因为它能把碎片化陈述升级成可解释、可反思的叙述。特别适合日记、night wrap-up 和 recall 中的复盘表达。",
+    "forms": [
+      "..., weil ...",
+      "..., deshalb ...",
+      "..., deswegen ..."
+    ],
+    "examples": [
+      "Ich war heute m\u00fcde, weil ich schlecht geschlafen habe.",
+      "Ich hatte viel zu tun, deshalb war ich am Abend total leer.",
+      "Es war laut, deswegen konnte ich mich nicht gut konzentrieren."
+    ],
+    "commonErrors": [
+      "Ich war m\u00fcde, weil ich habe schlecht geschlafen.",
+      "Deshalb ich war zu Hause.",
+      "Ich war sp\u00e4t, weil der Bus war zu langsam."
+    ],
+    "contrastWith": [
+      "de_b1_temporale_nebensaetze_sequence",
+      "de_b1_finale_nebensaetze_damit_umzu"
+    ],
+    "prerequisite": [
+      "de_b1_nebensatz_verbfinal",
+      "de_b1_wortposition_v2"
+    ],
+    "pattern": "\b(weil|deshalb|deswegen|darum)\b",
+    "diaryChallenge": "写一件今天发生的事，再用 weil 或 deshalb 补出原因或结果。"
+  },
+  {
+    "id": "de_b1_relativsaetze_people_things",
+    "name": "Relativs\u00e4tze mit der / die / das",
+    "cefr": "B1",
+    "skillThreshold": 0.61,
+    "category": "Pronomen",
+    "subcategory": "relative-clauses",
+    "rule": "关系从句用于补充说明人或事物，关系代词要和先行词的性数一致，并根据从句中的功能变化格。",
+    "explanation": "这条规则很适合把 K2/K3 的名词短语扩展成更细腻的叙述，例如‘那个今天帮我的同事’‘我昨天看的电影’。它非常适合做表达升级，但不应该过早推给低阈值用户。",
+    "forms": [
+      "der Mann, der ...",
+      "die Frau, die ...",
+      "das Buch, das ...",
+      "die Person, mit der ..."
+    ],
+    "examples": [
+      "Ich habe mit einer Kollegin gesprochen, die gerade auch sehr m\u00fcde war.",
+      "Das ist das Lied, das ich heute den ganzen Tag geh\u00f6rt habe.",
+      "Ich war in einem Caf\u00e9, das sehr ruhig war."
+    ],
+    "commonErrors": [
+      "die Kollegin, der sehr m\u00fcde war",
+      "das Lied, die ich geh\u00f6rt habe",
+      "ein Caf\u00e9, das war sehr ruhig"
+    ],
+    "contrastWith": [
+      "de_b1_nebensatz_verbfinal",
+      "de_b1_pronomen_object_refs"
+    ],
+    "prerequisite": [
+      "de_b1_artikel_formen_cases",
+      "de_b1_wortposition_v2"
+    ],
+    "pattern": "\b(der|die|das|mit\s+dem|mit\s+der)\b.*\b(der|die|das)\b",
+    "diaryChallenge": "写一个带关系从句的人或物描述：‘今天我见到了一个……的人/地方/东西。’"
+  },
+  {
+    "id": "de_b1_verben_feste_praepositionen",
+    "name": "Verben mit festen Pr\u00e4positionen",
+    "cefr": "B1",
+    "skillThreshold": 0.6,
+    "category": "Verb",
+    "subcategory": "verb-preposition-collocations",
+    "rule": "某些动词要求固定介词搭配，并且常伴随固定格，如 warten auf + Akk., sich freuen \u00fcber/auf, denken an。",
+    "explanation": "这是从‘能表达’到‘像自然德语’的关键层。它很适合 K4 升级，也适合 commonErrors 模块做 recall，因为用户往往知道核心动词，却总在介词上出错。",
+    "forms": [
+      "warten auf + Akk.",
+      "denken an + Akk.",
+      "sich freuen auf / \u00fcber + Akk.",
+      "sprechen mit + Dat. \u00fcber + Akk."
+    ],
+    "examples": [
+      "Ich freue mich auf das Wochenende.",
+      "Den ganzen Tag habe ich an das Gespr\u00e4ch gedacht.",
+      "Ich warte noch auf eine Antwort."
+    ],
+    "commonErrors": [
+      "Ich warte f\u00fcr deine Antwort.",
+      "Ich denke \u00fcber dich.",
+      "Ich freue mich f\u00fcr das Wochenende."
+    ],
+    "contrastWith": [
+      "de_b1_reflexive_verben_daily_state",
+      "de_b1_dativ_akkusativ_verben"
+    ],
+    "prerequisite": [
+      "de_b1_temporale_praepositionen",
+      "de_b1_pronomen_object_refs"
+    ],
+    "pattern": "\b(warten|denken|freuen|sprechen|hoffen)\b",
+    "diaryChallenge": "写一句你今天在等什么、想什么、或期待什么，注意固定介词。"
+  },
+  {
+    "id": "de_b1_konjunktiv2_politeness",
+    "name": "Konjunktiv II f\u00fcr H\u00f6flichkeit, Wunsch und Irrealit\u00e4t",
+    "cefr": "B1",
+    "skillThreshold": 0.63,
+    "category": "Verb",
+    "subcategory": "konjunktiv-ii",
+    "rule": "第二虚拟式常用于表达礼貌请求、愿望、假设与非现实情况；B1 高频形式包括 w\u00fcrde, h\u00e4tte, w\u00e4re, k\u00f6nnte。",
+    "explanation": "这条规则特别适合产品里的‘表达升级’：把过于直接的 Ich will / Ich gehe lieber / Ich habe keine Zeit 转成更柔和、更成熟的 B1 风格。它也适合日记里的愿望与假设反思。",
+    "forms": [
+      "ich w\u00fcrde gern ...",
+      "ich h\u00e4tte gern ...",
+      "das w\u00e4re ...",
+      "ich k\u00f6nnte ..."
+    ],
+    "examples": [
+      "Ich w\u00fcrde heute gern einfach zu Hause bleiben.",
+      "Ein freier Nachmittag w\u00e4re gerade perfekt.",
+      "Ich k\u00f6nnte morgen fr\u00fcher anfangen, wenn ich besser schlafe."
+    ],
+    "commonErrors": [
+      "Ich w\u00fcrde gern zu Hause bleibe.",
+      "Das w\u00e4re gut wenn ich habe Zeit.",
+      "Ich k\u00f6nnte fr\u00fcher anfangen morgen wenn ich besser schlafe."
+    ],
+    "contrastWith": [
+      "de_b1_modalverben_softening",
+      "de_b1_finale_nebensaetze_damit_umzu"
+    ],
+    "prerequisite": [
+      "de_b1_modalverben_softening",
+      "de_b1_nebensatz_verbfinal"
+    ],
+    "pattern": "\b(w\u00fcrde|h\u00e4tte|w\u00e4re|k\u00f6nnte)\b",
+    "diaryChallenge": "写一句今天的愿望或假设：‘如果……就好了’。"
+  },
+  {
+    "id": "de_b1_passiv_process_focus",
+    "name": "Passiv im Alltag",
+    "cefr": "B1",
+    "skillThreshold": 0.66,
+    "category": "Verb",
+    "subcategory": "passive-voice",
+    "rule": "被动态通常由 werden + Partizip II 构成，适合当动作过程比执行者更重要时使用。",
+    "explanation": "日常对话里它不是最高频，但在知识卡片、阅读回顾、正式描述里很有价值。B1 用户只需先掌握最基础的过程被动，而不必一开始扩展过深。",
+    "forms": [
+      "Es wird gemacht.",
+      "Die E-Mail wird geschickt.",
+      "Das Fenster wird ge\u00f6ffnet."
+    ],
+    "examples": [
+      "Die Aufgabe wird morgen erkl\u00e4rt.",
+      "Im B\u00fcro wird gerade viel organisiert.",
+      "Das Essen wird schon vorbereitet."
+    ],
+    "commonErrors": [
+      "Die E-Mail ist geschickt werden.",
+      "Das wird vorbereitet Essen.",
+      "Im B\u00fcro wird viel organisieren."
+    ],
+    "contrastWith": [
+      "de_b1_perfekt_haben_sein",
+      "de_b1_wortposition_v2"
+    ],
+    "prerequisite": [
+      "de_b1_perfekt_haben_sein"
+    ],
+    "pattern": "\b(wird|werden)\b.*\b(ge\\w+|iert)\b",
+    "diaryChallenge": "写一句今天一个‘事情被处理了/正在被处理’的句子。"
+  },
+  {
+    "id": "de_b1_artikel_gebrauch_generic_specific",
+    "name": "Artikel-Gebrauch: spezifisch, unspezifisch, null",
+    "cefr": "B1",
+    "skillThreshold": 0.47,
+    "category": "Nomen",
+    "subcategory": "article-usage",
+    "rule": "德语中定冠词、不定冠词和零冠词分别对应已知、未知/首次提及、泛指或不可数等不同语义。",
+    "explanation": "这个点不只是‘形式对错’，还关系到表达是否像自然德语。它适合放在 rule/explanation 和 commonErrors 中，不一定每次都做显式教学，但适合作为精修依据。",
+    "forms": [
+      "Ich habe einen Film gesehen. Der Film war ...",
+      "Ich trinke gern Kaffee.",
+      "Heute hatte ich ein Meeting."
+    ],
+    "examples": [
+      "Ich habe heute einen neuen Podcast entdeckt. Der Podcast war richtig gut.",
+      "Morgens trinke ich immer Kaffee.",
+      "Wir haben am Abend einen Spaziergang gemacht."
+    ],
+    "commonErrors": [
+      "Ich trinke gern einen Kaffee (在泛指习惯时不自然).",
+      "Ich habe Film gesehen.",
+      "Der Kaffee ist wichtig f\u00fcr mich (若指咖啡整体习惯，常更自然为 Kaffee ist wichtig f\u00fcr mich / Ich brauche morgens Kaffee)."
+    ],
+    "contrastWith": [
+      "de_b1_artikel_formen_cases",
+      "de_b1_adjektivdeklination_high_frequency_chunks"
+    ],
+    "prerequisite": [
+      "de_a2_article_basics"
+    ],
+    "pattern": "\b(ein|eine|der|die|das)\b",
+    "diaryChallenge": "写两句：第一句首次提到一个东西，第二句再次提到它。"
+  },
+  {
+    "id": "de_b1_pronomen_object_refs",
+    "name": "Pronomen f\u00fcr Bezug und Wiederaufnahme",
+    "cefr": "B1",
+    "skillThreshold": 0.49,
+    "category": "Pronomen",
+    "subcategory": "reference-pronouns",
+    "rule": "代词用于避免重复名词，让叙述更流畅；B1 需要开始稳定使用 ihn / sie / es / ihnen / mir / dir 等回指结构。",
+    "explanation": "对于多轮 agent 对话和 diary 生成来说，这个点特别重要，因为系统需要把重复名词自然压缩成回指表达，而不是每句都重新点名。",
+    "forms": [
+      "Ich habe einen Film gesehen. Ich fand ihn gut.",
+      "Ich habe Anna geschrieben. Ich habe ihr sofort geantwortet.",
+      "Es hat mich wirklich genervt."
+    ],
+    "examples": [
+      "Ich habe eine Nachricht bekommen und sofort auf sie reagiert.",
+      "Wir hatten ein Meeting, aber ich fand es nicht besonders hilfreich.",
+      "Ich habe meine Freundin angerufen und ihr alles erz\u00e4hlt."
+    ],
+    "commonErrors": [
+      "Ich habe eine Nachricht bekommen und sofort auf die Nachricht reagiert.",
+      "Ich habe Anna angerufen und ich habe Anna alles erz\u00e4hlt.",
+      "Ich fand er gut."
+    ],
+    "contrastWith": [
+      "de_b1_dativ_akkusativ_verben",
+      "de_b1_relativsaetze_people_things"
+    ],
+    "prerequisite": [
+      "de_a2_pronomen_basic",
+      "de_b1_artikel_gebrauch_generic_specific"
+    ],
+    "pattern": "\b(ihn|sie|es|ihm|ihr|ihnen|mir|dir|uns|euch)\b",
+    "diaryChallenge": "把一段重复名词的小叙述改写成带代词的更自然版本。"
+  },
+  {
+    "id": "de_b1_nebensatz_verbfinal",
+    "name": "Verb-Endstellung im Nebensatz",
+    "cefr": "B1",
+    "skillThreshold": 0.54,
+    "category": "Satzbau",
+    "subcategory": "subordinate-clause-order",
+    "rule": "在由 weil, dass, wenn, obwohl, damit 等引导的从句中，变位动词通常位于句尾。",
+    "explanation": "这条规则是很多 B1 语法点的总开关：不管是原因、目的、时间还是关系从句，只要进入 Nebensatz，系统就可以基于这一规则做句法升级和纠错。",
+    "forms": [
+      "..., weil ich m\u00fcde bin.",
+      "..., dass ich heute keine Energie habe.",
+      "..., wenn ich zu Hause bin."
+    ],
+    "examples": [
+      "Ich bleibe heute zu Hause, weil ich total m\u00fcde bin.",
+      "Ich merke, dass ich gerade eine Pause brauche.",
+      "Wenn ich Zeit habe, koche ich gern etwas Ruhiges."
+    ],
+    "commonErrors": [
+      "weil ich bin m\u00fcde",
+      "dass ich habe keine Zeit",
+      "wenn ich bin zu Hause"
+    ],
+    "contrastWith": [
+      "de_b1_wortposition_v2",
+      "de_b1_satzverbindungen_reason_result"
+    ],
+    "prerequisite": [
+      "de_b1_wortposition_v2"
+    ],
+    "pattern": "\b(weil|dass|wenn|obwohl|damit|bevor|nachdem|als)\b",
+    "diaryChallenge": "把两句短句连成一个主句 + 从句，并确保动词到句尾。"
+  }
+]
