@@ -1,85 +1,56 @@
-from app.config import Settings
-from app.services.chat_simulator import ChatSimulator
+from fastapi.testclient import TestClient
+
+import app.main as app_main
 
 
-def make_simulator() -> ChatSimulator:
-    return ChatSimulator(
-        Settings(
-            google_api_key=None,
-            gemini_api_key=None,
-            llm_model="gemini/gemini-2.5-flash-lite",
-        )
+client = TestClient(app_main.app)
+
+
+def test_temporal_shift_creates_new_active_anchor_instead_of_old_topic_hijack() -> None:
+    user_id = "dialogue-user-1"
+    date_key = "2026-04-16"
+
+    first = client.post(
+        "/api/chat/round",
+        json={
+            "user_id": user_id,
+            "date_key": date_key,
+            "message": "I went to flamenco class after work and it felt intense.",
+        },
+    )
+    second = client.post(
+        "/api/chat/round",
+        json={
+            "user_id": user_id,
+            "date_key": date_key,
+            "message": "After that I ate pizza and finally felt calm.",
+        },
     )
 
+    assert first.status_code == 200
+    assert second.status_code == 200
 
-def test_emotional_turn_keeps_knowledge_silent() -> None:
-    result = make_simulator().run_round(
-        "I had a fight with my mom today and now I don't even want to talk to anyone."
+    first_payload = first.json()
+    second_payload = second.json()
+    assert first_payload["debug"]["active_anchor_id"] != second_payload["debug"]["active_anchor_id"]
+    assert second_payload["debug"]["route_action"] == "BRANCH"
+    assert "pizza" in second_payload["daycapture"].lower() or "calm" in second_payload["daycapture"].lower()
+
+
+def test_frontier_turn_index_increases_across_same_day_dialogue() -> None:
+    user_id = "dialogue-user-2"
+    date_key = "2026-04-16"
+
+    first = client.post(
+        "/api/chat/round",
+        json={"user_id": user_id, "date_key": date_key, "message": "I walked home slowly and felt tired."},
+    )
+    second = client.post(
+        "/api/chat/round",
+        json={"user_id": user_id, "date_key": date_key, "message": "Then I made coffee at home."},
     )
 
-    assert result.knowledge is None
-    assert result.daycapture_followup is None
-    assert result.reflection.conversationAlive is True
-    assert result.reflection.languageGainOccurred is False
-
-
-def test_short_fragment_does_not_trigger_teaching() -> None:
-    result = make_simulator().run_round("Today was kinda weird.")
-
-    assert result.knowledge is None
-    assert "weird how" in result.daycapture.lower()
-    assert result.reflection.languageGainOccurred is False
-
-
-def test_complete_expression_can_get_one_light_upgrade() -> None:
-    result = make_simulator().run_round(
-        "I very like this kind of small cafe. It makes me feel calm."
-    )
-
-    assert result.knowledge is not None
-    assert "i really like" in result.knowledge.lower()
-    assert result.daycapture_followup is not None
-    assert result.reflection.languageGainOccurred is True
-
-
-def test_word_search_turn_gets_phrase_help() -> None:
-    result = make_simulator().run_round(
-        "I don't know how to say it... like when you are tired of people and want to stay alone for a while."
-    )
-
-    assert result.knowledge is not None
-    assert (
-        "alone time" in result.knowledge.lower()
-        or "social battery" in result.knowledge.lower()
-    )
-    assert result.daycapture_followup is not None
-
-
-def test_explicit_knowledge_mention_forces_intervention() -> None:
-    result = make_simulator().run_round(
-        "@knowledge Today was kinda weird."
-    )
-
-    assert result.user == "Today was kinda weird."
-    assert result.knowledge is not None
-    assert result.reflection.languageGainOccurred is True
-
-
-def test_story_turn_without_mention_keeps_knowledge_silent() -> None:
-    result = make_simulator().run_round(
-        "This morning I missed my stop because I was thinking about a message I shouldn't have sent."
-    )
-
-    assert result.knowledge is None
-    assert result.daycapture_followup is None
-
-
-def test_short_but_clear_single_step_upgrade_can_trigger_knowledge() -> None:
-    result = make_simulator().run_round("I dislike rainy. I run no.")
-
-    assert result.knowledge is not None
-    assert (
-        "rainy days" in result.knowledge.lower()
-        or "don't run when it rains" in result.knowledge.lower()
-    )
-    assert result.daycapture_followup is not None
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["debug"]["frontier"]["turn_index"] == 1
+    assert second.json()["debug"]["frontier"]["turn_index"] == 2

@@ -34,6 +34,9 @@ Execution constraints:
 - Do not silently redefine canonical schema.
 - Do not create a second competing plan.
 - Do not introduce Grammar / Morning / Night / Knowledge expansion.
+- Run the relevant program/tests for this pass and watch the output carefully.
+- If a failure occurs, debug and rerun.
+- Continue iterating within the current stage until the pass is review-ready or truly blocked.
 - If a boundary cannot be safely frozen, mark it as an open question with the minimum necessary rationale.
 
 Required output:

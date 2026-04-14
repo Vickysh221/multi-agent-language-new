@@ -1,39 +1,61 @@
-from app.config import Settings
-from app.services.chat_simulator import ChatSimulator
+from fastapi.testclient import TestClient
+
+import app.main as app_main
 
 
-def make_simulator() -> ChatSimulator:
-    return ChatSimulator(
-        Settings(
-            google_api_key=None,
-            gemini_api_key=None,
-            llm_model="gemini/gemini-2.5-flash-lite",
-        )
+client = TestClient(app_main.app)
+
+
+def test_daycapture_keeps_main_route_ownership_without_teaching_surface() -> None:
+    response = client.post(
+        "/api/chat/round",
+        json={
+            "user_id": "failure-user-1",
+            "date_key": "2026-04-17",
+            "message": "I went to a bookstore after work and just walked around for an hour.",
+        },
     )
 
-
-def test_daycapture_does_not_turn_into_teacher() -> None:
-    result = make_simulator().run_round(
-        "I went to a bookstore after work and just walked around for an hour."
-    )
-
-    lowered = result.daycapture.lower()
+    assert response.status_code == 200
+    payload = response.json()
+    lowered = payload["daycapture"].lower()
     assert "grammar" not in lowered
     assert "better way to say" not in lowered
     assert "small tweak" not in lowered
+    assert payload["knowledge"] is None
 
 
-def test_knowledge_does_not_fire_on_low_value_browsing_turn() -> None:
-    result = make_simulator().run_round(
-        "I went to a bookstore after work and just walked around for an hour."
+def test_recent_turn_quotes_stay_bounded_support_only() -> None:
+    response = client.post(
+        "/api/chat/round",
+        json={
+            "user_id": "failure-user-2",
+            "date_key": "2026-04-17",
+            "message": "Cafe. Calm.",
+        },
     )
 
-    assert result.knowledge is None
-    assert result.reflection.languageGainOccurred is False
+    assert response.status_code == 200
+    payload = response.json()
+    quotes = payload["debug"]["memory_pack"]["recent_turn_quotes"]
+    assert len(quotes) <= 1
+    assert payload["debug"]["memory_pack"]["active_anchor"] is not None
 
 
-def test_knowledge_mention_strips_trigger_token_from_user_field() -> None:
-    result = make_simulator().run_round("@knowledge I very like this kind of small cafe.")
+def test_frontier_response_never_embeds_anchor_map_inside_frontier() -> None:
+    user_id = "failure-user-3"
+    date_key = "2026-04-17"
 
-    assert "@knowledge" not in result.user.lower()
-    assert result.knowledge is not None
+    client.post(
+        "/api/chat/round",
+        json={"user_id": user_id, "date_key": date_key, "message": "I had coffee at a cafe."},
+    )
+    response = client.get(
+        "/api/daycapture/frontier",
+        params={"user_id": user_id, "date_key": date_key},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["frontier"] is not None
+    assert "anchors" not in payload["frontier"]
