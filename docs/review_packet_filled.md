@@ -1,5 +1,7 @@
 # Review Packet
 
+This is a legacy filled example from an earlier pass. Before reuse, regenerate it against the current [review_packet.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/review_packet.md), [issue_ledger.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/issue_ledger.md), and [reviewer_instructions.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/reviewer_instructions.md) templates so findings are classified as `Blocking now`, `Must-fix in current stage`, `Deferred issues`, `Accepted deviations`, and `Open questions`.
+
 Use this packet together with [AGENTS.md](/Users/vickyshou/Documents/trae_projects/language-crewai/AGENTS.md), [current_stage_plan.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/current_stage_plan.md), and [reviewer_instructions.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/reviewer_instructions.md).
 
 ## Current stage

@@ -22,6 +22,21 @@ This repo is currently migrating the DayCapture loop in controlled slices. Read 
 - Reviewer must not redesign the system.
 - Reviewer must output `Required revision prompt`.
 
+## Review Bookkeeping Rules
+
+- Not every review finding is a current-pass blocker.
+- Findings must be classified into:
+- `Blocking now`
+- `Must-fix in current stage`
+- `Deferred issue`
+- `Accepted deviation`
+- `Must-fix in current stage` findings should carry a target batch when known.
+- Deferred issues must include a deferral reason, target batch/stage, and reopen trigger.
+- Deferred issues and accepted deviations should record proposed by, confirmed by, and confirmation status.
+- Accepted deviations must include an explicit reason and revisit condition.
+- Review bookkeeping status values use the simple model: `proposed`, `confirmed`, `resolved`.
+- Reviewer should propose classifications, but final deferral or acceptance is decided by the human or orchestration layer.
+
 ## Execution Rules
 
 - Current work must stay inside the active stage plan.
