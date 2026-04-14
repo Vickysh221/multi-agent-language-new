@@ -31,6 +31,55 @@ die() {
   exit 1
 }
 
+path_in_scope() {
+  local candidate="$1"
+  local scoped_path
+
+  for scoped_path in "${FILES[@]}"; do
+    if [[ "$candidate" == "$scoped_path" || "$candidate" == "$scoped_path/"* ]]; then
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+ensure_files_scope_is_clean() {
+  local changed_path
+
+  if [[ -n "$(git diff --cached --name-only)" ]]; then
+    die "--files mode requires an empty index before staging; unstage existing changes first"
+  fi
+
+  while IFS= read -r changed_path; do
+    [[ -z "$changed_path" ]] && continue
+    path_in_scope "$changed_path" || die "--files mode found unstaged change outside scope: $changed_path"
+  done < <(git diff --name-only)
+
+  while IFS= read -r changed_path; do
+    [[ -z "$changed_path" ]] && continue
+    path_in_scope "$changed_path" || die "--files mode found untracked path outside scope: $changed_path"
+  done < <(git ls-files --others --exclude-standard)
+}
+
+ensure_snapshot_unchanged_after_check() {
+  local expected_tree="$1"
+  local current_tree
+
+  current_tree="$(git write-tree)"
+  if [[ "$current_tree" != "$expected_tree" ]]; then
+    die "verification changed the staged snapshot; review and restage before committing"
+  fi
+
+  if ! git diff --quiet; then
+    die "verification left tracked files modified outside the staged snapshot; clean or restage before committing"
+  fi
+
+  if [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+    die "verification created untracked files; review and clean them before committing"
+  fi
+}
+
 CHECK_CMD=""
 COMMIT_MESSAGE=""
 DRY_RUN=0
@@ -100,16 +149,11 @@ else
   die "working tree is clean; nothing to commit"
 fi
 
-print -- "==> Current branch: $CURRENT_BRANCH"
-print -- "==> Verification command:"
-print -- "    $CHECK_CMD"
-print -- "==> Running verification..."
-/bin/zsh -lc "$CHECK_CMD"
-
 if [[ "$USE_ALL" -eq 1 ]]; then
   print -- "==> Staging full diff with git add -A"
   git add -A
 else
+  ensure_files_scope_is_clean
   print -- "==> Staging selected files"
   git add -- "${FILES[@]}"
 fi
@@ -118,8 +162,21 @@ if git diff --cached --quiet; then
   die "no staged changes found after staging step"
 fi
 
+if ! git diff --quiet; then
+  die "verification must run against the exact staged snapshot; clean or stage remaining unstaged changes first"
+fi
+
+EXPECTED_TREE="$(git write-tree)"
+
 print -- "==> Staged files:"
 git diff --cached --name-only
+
+print -- "==> Current branch: $CURRENT_BRANCH"
+print -- "==> Verification command:"
+print -- "    $CHECK_CMD"
+print -- "==> Running verification against the staged snapshot..."
+/bin/zsh -lc "$CHECK_CMD"
+ensure_snapshot_unchanged_after_check "$EXPECTED_TREE"
 
 print -- "==> Commit message:"
 print -- "    $COMMIT_MESSAGE"
