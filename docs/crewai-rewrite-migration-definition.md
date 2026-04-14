@@ -203,6 +203,12 @@
 | `turn_index` | 已处理 turn 序号 |
 | `updated_at` | 最后更新时间 |
 
+边界约束：
+
+- `SessionFrontierRecord` 只保存 frontier 组织状态，不嵌套持有完整 `EventAnchorRecord`
+- `EventAnchorRecord` 由 `EventAnchorRepo` 独立持有和更新
+- 任何需要完整 anchor 内容的地方，必须通过 `active_anchor_id / parked_anchor_ids / revisit_anchor_ids` 再去 anchor repo 读取
+
 来源：
 
 - 代码现状：`SessionFrontier`，见 `src/online/daycapture/frontier/EventFrontierManager.ts:13-23`
@@ -243,6 +249,12 @@
 | `status` | `active / parked / revisitable / closed / archived` |
 | `created_at` | 创建时间 |
 | `updated_at` | 更新时间 |
+
+边界约束：
+
+- `EventAnchorRepo` 是 canonical `EventAnchorRecord` 的唯一持有者
+- `SessionFrontierRecord` 不得复制或嵌套保存 anchor 全量对象
+- `DayCaptureTurnRecord` 只能保存 anchor id 或 snapshot ref，不能成为第二套 anchor truth
 
 来源：
 
@@ -286,6 +298,7 @@
 
 - 是否保留 `MemoryFactRecord` 与 `EventAnchorRecord` 并存，是当前最大的 life-memory 建模问题之一
 - 迁移前不建议先合并；先保留两者，再通过 retrieval contract 明确各自职责
+- `MemoryFactRecord` 不进入第一个 vertical slice 的 canonical contract，也不作为 DayCapture Core Migration 的必备持久化对象
 
 来源：
 
@@ -450,7 +463,8 @@
 先做什么：
 
 - 只迁日间主链的状态机与生成输入包
-- 包括 `event frame -> route decision -> frontier update -> memory pack -> daycapture response`
+- 只包含 `event frame -> route decision -> frontier update -> event-anchor-backed memory pack -> daycapture response`
+- 该 slice 只冻结 `SessionFrontierRecord / EventAnchorRecord / DayCaptureTurnRecord` 三类主记录，不提前冻结 `MemoryFactRecord` 的主链职责
 
 为什么先迁这块：
 
@@ -586,6 +600,12 @@
 
 7. CrewAI 中哪些东西是 agent，哪些东西必须保持为 deterministic service/tool。
    这不是实现偏好问题，而是架构边界问题。`frontier update / repo merge / cooldown / review schedule` 这类逻辑如果被迁成纯 prompt agent，会直接破坏保真约束。
+
+8. 第一个 vertical slice 是否允许引入 `MemoryFactRecord` 的只写不读版本。
+   当前建议是不纳入该 slice 的 canonical contract，避免在 `EventAnchorRecord` 与 `MemoryFactRecord` 的并存边界未决时提前锁死主链。
+
+9. `FlowStateRepo` 是否需要实体化为独立模块。
+   在当前阶段，若保留该名称，也只能表示 request-scoped 临时态或可重建缓存，不得成为新的持久化真相层；若执行层仍感到语义模糊，应推迟该模块名，直接以内存对象表示 flow context。
 
 ---
 
