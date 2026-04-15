@@ -1,60 +1,69 @@
 # AGENTS
 
-This repo is currently migrating the DayCapture loop in controlled slices. Read [docs/current_stage_plan.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/current_stage_plan.md), [docs/reviewer_instructions.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/reviewer_instructions.md), and [docs/review_packet.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/review_packet.md) before expanding or reviewing any migration pass.
+This repository is governed by the operating constitution in [docs/codex-operating-constitution.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/codex-operating-constitution.md). Apply the rules below as repository-level execution policy.
 
-## Working Agreements
+## Required Reads
 
-- Preserve behavior parity over implementation parity.
-- DayCapture owns the main conversational turn.
-- Grammar may intervene only in bounded teaching windows.
-- Life memory and learning memory must remain separate stores.
-- Night diary must be evidence-based.
-- Do not expand slice scope without explicit approval.
-- Do not silently merge canonical records and flow-scoped state.
-- Prefer code-proven behavior over undocumented interpretation when code/docs conflict.
+Before any execution, review, or revision pass, read:
 
-## Review Rules
+- [docs/current_stage_plan.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/current_stage_plan.md)
+- [docs/review_packet.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/review_packet.md)
+- [docs/issue_ledger.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/issue_ledger.md)
+- [docs/reviewer_instructions.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/reviewer_instructions.md)
+- [docs/revision_prompt.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/revision_prompt.md)
 
-- Treat schema drift as blocking.
-- Treat slice expansion as blocking.
-- Treat anti-hijack regression as blocking.
-- Treat undocumented new persistence layers as blocking.
-- Reviewer must not redesign the system.
-- Reviewer must output `Required revision prompt`.
+## Repository Constitution
 
-## Review Bookkeeping Rules
-
-- Not every review finding is a current-pass blocker.
-- Findings must be classified into:
-- `Blocking now`
-- `Must-fix in current stage`
-- `Deferred issue`
-- `Accepted deviation`
-- `Must-fix in current stage` findings should carry a target batch when known.
-- Deferred issues must include a deferral reason, target batch/stage, and reopen trigger.
-- Deferred issues and accepted deviations should record proposed by, confirmed by, and confirmation status.
-- Accepted deviations must include an explicit reason and revisit condition.
-- Review bookkeeping status values use the simple model: `proposed`, `confirmed`, `resolved`.
-- Reviewer should propose classifications, but final deferral or acceptance is decided by the human or orchestration layer.
+- Migrate the legacy project into CrewAI by code-to-code migration. Do not redesign the product or architecture first.
+- Treat legacy code, legacy prompts, legacy repos, legacy services, legacy orchestrators, and legacy tests as the primary source of truth.
+- Treat research docs, future-design docs, and supplemental strategy docs as secondary material only. Do not let them override code-proven behavior.
+- When sources conflict, follow: code-proven behavior > legacy project docs > later research/design docs.
+- Preserve legacy naming, legacy responsibility boundaries, legacy call order, and legacy write-back order unless the legacy code already defines a different boundary.
+- Do not introduce LangChain, LangGraph, Mem0, Zep, DSPy, or any other new abstraction stack as part of this migration.
+- Do not rename legacy responsibilities into cleaner product-layer concepts during migration.
+- Respect distributed implementation facts. Do not prematurely merge distributed legacy responsibilities into new manager objects.
 
 ## Execution Rules
 
-- Current work must stay inside the active stage plan.
-- Revision passes should tighten contracts before adding functionality.
-- If a decision is unresolved, mark it as an open question instead of freezing an arbitrary implementation.
+- Work only inside the active stage and current batch contract.
+- Batch is the execution and review unit. Do not start the next batch until the current batch is `Ready for review` or truly `Blocked`.
+- Prefer behavior parity, call-order parity, route parity, and write-order parity over code-shape parity.
+- Keep work small and batch-scoped. Do not expand scope to solve unrelated future work.
+- Continue autonomously within the current batch: audit remaining work, run checks, debug failures, rerun, and update bookkeeping.
+- Stop only when the current batch contract cannot be determined, legacy evidence is insufficient, legacy behavior conflicts, a deferred issue becomes a true blocker, or continuing would require scope expansion.
 
-## Git Automation Principles
+## Review and Bookkeeping Rules
 
-- Treat any automated git commit as a traceable delivery unit, not as a scratchpad checkpoint.
-- One branch should serve one approved goal; do not mix unrelated fixes, refactors, and scope expansion in the same branch.
-- One commit should express one logical unit that can be explained and reverted on its own.
-- Do not mix behavior changes, schema changes, formatting-only edits, dependency changes, and generated-file updates in one commit.
-- Keep exploratory work separate from review-ready history; clean up or isolate experiments before proposing merge.
-- Commit only work that stays inside the active stage plan and current pass scope.
-- Before creating an automated commit, run the relevant checks for that pass and record what was actually verified.
-- If verification fails, debug and rerun before creating the next review-ready commit unless the pass is truly blocked.
-- Commit messages should stay explicit and machine-auditable, preferably `type(scope): summary`.
-- Protected branches must not receive direct automated pushes; use reviewable branches and diffs.
-- If a change is too large to review coherently, split it or keep it in draft rather than hiding multiple decisions inside one commit.
-- Use [scripts/auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/auto_commit_current_pass.sh) when you want a gated local auto-commit for the current pass.
-- Prefer the stable wrapper [scripts/run_auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/run_auto_commit_current_pass.sh) for repeated local auto-commit runs; update [.codex/auto_commit_current_pass.env](/Users/vickyshou/Documents/trae_projects/language-crewai/.codex/auto_commit_current_pass.env) and [.codex/auto_commit_message.txt](/Users/vickyshou/Documents/trae_projects/language-crewai/.codex/auto_commit_message.txt) instead of varying the escalated command line.
+- Treat schema drift as blocking.
+- Treat slice or batch expansion as blocking.
+- Treat anti-hijack regressions as blocking.
+- Treat undocumented persistence layers or silent record/state merging as blocking.
+- Review only against the current batch and stage plan. Reviewer must not redesign the system.
+- Every finding must be classified as one of:
+  - `Blocking now`
+  - `Must-fix in current stage`
+  - `Deferred issue`
+  - `Accepted deviation`
+- Use stable IDs in [docs/review_packet.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/review_packet.md) and [docs/issue_ledger.md](/Users/vickyshou/Documents/trae_projects/language-crewai/docs/issue_ledger.md).
+- Deferred issues must include deferral reason, deferred target, reopen trigger, proposed by, confirmed by, and confirmation status.
+- Accepted deviations must include reason accepted, revisit condition, proposed by, confirmed by, and confirmation status.
+- If a boundary cannot be safely frozen, record it as an open question instead of freezing an arbitrary implementation.
+- Reviewer output must include `Required revision prompt` for blocking findings.
+
+## Current Stage Invariants
+
+- DayCapture keeps the main conversational route.
+- Grammar may intervene only in bounded windows.
+- Life memory and learning memory remain separate.
+- Night diary must remain evidence-based.
+- Frontier and anchor must preserve a single source-of-truth boundary.
+- History quotes may be bounded support only, never the main driver.
+
+## Commit Rules
+
+- Commit only one logical unit at a time.
+- Do not mix unrelated fixes, scope expansion, refactors, formatting-only edits, generated files, or dependency churn in one commit.
+- Run the relevant checks for the current pass before creating a review-ready commit.
+- If verification fails, debug and rerun unless the batch is truly blocked.
+- Keep commit messages explicit and reviewable, preferably `type(scope): summary`.
+- Use [scripts/auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/auto_commit_current_pass.sh) or [scripts/run_auto_commit_current_pass.sh](/Users/vickyshou/Documents/trae_projects/language-crewai/scripts/run_auto_commit_current_pass.sh) for gated local auto-commit flows.
